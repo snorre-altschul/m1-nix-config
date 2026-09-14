@@ -21,7 +21,6 @@
 
   programs.gnupg.agent = {
     enable = true;
-    enableSSHSupport = true;
   };
 
   security.run0 = {

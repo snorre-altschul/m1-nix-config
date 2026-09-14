@@ -43,6 +43,7 @@
       };
     })
 
+    # ./modules/openthread.nix
     ./modules/nvim.nix
     ./modules/bluetooth.nix
     ./modules/git.nix
@@ -182,6 +183,9 @@
           "Hotkey/EnumerateForwardKeys" = {
             "0" = "Super+space";
           };
+          Behavior = {
+            showInputMethodInformationWhenFocusIn = "False";
+          };
           "Behavior/DisabledAddons" = {
             "0" = "clipboard";
           };
@@ -234,12 +238,12 @@
     fonts.sizes.terminal = 10;
   };
 
-  # networking.hosts = {
-  #   "212.227.209.24" = [
-  #     "traefik.spoodythe.one"
-  #     "auth.deprived.dev"
-  #   ];
-  # };
+  networking.hosts = {
+    "10.0.101.10" = [
+      "matter.local"
+      "thread.local"
+    ];
+  };
 
   programs.fish = {
     enable = true;
@@ -314,9 +318,21 @@
   programs.mtr.enable = true;
   programs.gnupg.agent = {
     enable = true;
-    enableSSHSupport = true;
+    enableSSHSupport = false;
   };
-  programs.ssh.forwardX11 = true;
+  programs.ssh = {
+    forwardX11 = true;
+    startAgent = true;
+    enableAskPassword = false;
+    pubkeyAcceptedKeyTypes = [
+      "ssh-mldsa44-ed25519@openssh.com"
+      "ssh-ed25519"
+      "ssh-rsa"
+    ];
+  };
+  environment.variables = {
+    SSH_ASKPASS_REQUIRE = "prefer";
+  };
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;

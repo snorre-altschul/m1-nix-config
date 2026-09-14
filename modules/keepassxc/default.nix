@@ -1,5 +1,16 @@
 {lib, ...}: {
   services.gnome-keyring.enable = lib.mkForce false;
+  xdg.autostart.enable = true;
+
+  # Add support for ssh-mldsa44-ed25519@openssh.com
+  nixpkgs.overlays = [
+    (_final: prev: {
+      keepassxc = prev.keepassxc.overrideAttrs (_old: {
+        patches = [./mldsa44-ed25519.patch];
+      });
+    })
+  ];
+
   programs.keepassxc = {
     enable = true;
     autostart = true;
@@ -13,6 +24,7 @@
         Enabled = true;
       };
 
+      # Use as system keyring
       FdoSecrets = {
         Enabled = true;
       };
@@ -22,6 +34,7 @@
         CompactMode = true;
         MinimizeOnClose = true;
         MinimizeToTray = true;
+        MinimizeOnStartup = true;
         ShowTrayIcon = true;
         TrayIconAppearance = "monochrome-light";
       };
@@ -32,9 +45,14 @@
         WordSeparator = "-";
       };
 
+      SSHAgent = {
+        Enabled = true;
+      };
+
       Security = {
         EnableCopyOnDoubleClick = true;
         IconDownloadFallback = true;
+        LockDatabaseIdle = false;
       };
     };
   };

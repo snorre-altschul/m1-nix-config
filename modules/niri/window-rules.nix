@@ -49,6 +49,10 @@
         }
         {
           app-id = "^org.keepassxc.KeePassXC$";
+          title = "^KeePassXC -  Access Request$";
+        }
+        {
+          app-id = "^org.keepassxc.KeePassXC$";
           title = "^KeePassXC - Passkey credentials$";
         }
         {

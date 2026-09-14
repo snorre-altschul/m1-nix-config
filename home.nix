@@ -13,7 +13,7 @@
     ./modules/iamb.nix
     ./modules/element.nix
     ./modules/prismlauncher.nix
-    ./modules/keepassxc.nix
+    ./modules/keepassxc
     # ./modules/obsidian.nix
     inputs.noctalia.homeModules.default
   ];
@@ -29,6 +29,7 @@
     gimp3
     signal-desktop
     vesktop
+    feh
   ];
 
   programs.mpv = {

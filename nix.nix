@@ -9,10 +9,14 @@
     nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") inputs;
     settings = {
       nix-path = lib.mapAttrsToList (n: _: "${n}=flake:${n}") inputs;
+      auto-allocate-uids = true;
+      auto-optimise-store = true;
       experimental-features = [
         "nix-command"
         "flakes"
         "pipe-operators"
+        "cgroups"
+        "auto-allocate-uids"
       ];
       extra-platforms = [
         "i686-linux"
