@@ -55,10 +55,7 @@
     ./modules/libvirtd.nix
     ./modules/plymouth.nix
     # ./modules/steam.nix
-    # (import ./modules/factorio.nix {
-    #   inherit pkgs;
-    #   inherit (pkgs) stdenv;
-    # })
+    ./modules/factorio.nix
     # ./modules/podman.nix
     # ./modules/distrobox.nix
     ./modules/docker.nix
@@ -76,6 +73,7 @@
     "zswap.compressor=zstd" # compression algorithm
     "zswap.max_pool_percent=20" # maximum percentage of RAM that zswap is allowed to use
     "zswap.shrinker_enabled=1" # whether to shrink the pool proactively on high memory pressure
+    "panic=120" # 120 seconds to scan qr code
   ];
 
   programs.nix-ld.enable = true;

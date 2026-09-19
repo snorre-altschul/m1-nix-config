@@ -1,8 +1,4 @@
-{
-  lib,
-  config,
-  ...
-}: {
+{lib, ...}: {
   services.openthread-border-router = {
     enable = true;
     rest.listenPort = 14209; # Port conflict
