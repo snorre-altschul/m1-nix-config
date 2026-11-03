@@ -33,6 +33,7 @@
             ".config/sublime-merge"
             ".config/mozc"
             ".cache/keepassxc"
+            ".factorio"
 
             ".local/share/fish"
             ".librewolf"
@@ -54,6 +55,8 @@
     ./modules/yubikey.nix
     ./modules/libvirtd.nix
     ./modules/plymouth.nix
+    ./modules/arduino.nix
+    ./modules/secure-dns.nix
     # ./modules/steam.nix
     ./modules/factorio.nix
     # ./modules/podman.nix
@@ -88,6 +91,7 @@
             CONFIG_SILENT_CONSOLE=y
             CONFIG_SILENT_CONSOLE_UPDATE_ON_SET=y
             CONFIG_EXTRA_ENV_SETTINGS="silent=1\0"
+            CONFIG_PREBOOT="setenv silent 1"
             CONFIG_SILENT_CONSOLE_UNTIL_ENV=y   # suppress early messages too
             CONFIG_SILENT_U_BOOT_ONLY=y         # don't pass 'quiet' to kernel automatically
             CONFIG_BOOTDELAY=1                  # give a window to interrupt
@@ -95,17 +99,17 @@
             CONFIG_AUTOBOOT_KEYED_CTRLC=y       # Ctrl-C as the interrupt key
             CONFIG_AUTOBOOT_PROMPT=" "          # hide the countdown message
             CONFIG_DISPLAY_BOARDINFO_LATE=n
-            CONFIG_DEBUG_UART=n
-            CONFIG_PREBOOT="setenv silent 1"
             CONFIG_BANNER_PRINT=n
             CONFIG_HIDE_LOGO_VERSION=y
-            CONFIG_SYS_CONSOLE_INFO_QUIET=y
-            CONFIG_SYS_DEVICE_NULLDEV=y
-            CONFIG_SILENT_CONSOLE_UPDATE_ON_RELOC=y
-            CONFIG_SYS_CONSOLE_INFO_QUIET=y
-            CONFIG_SPL_SILENT_CONSOLE=y
-            CONFIG_TPL_SILENT_CONSOLE=y
             CONFIG_VIDEO_LOGO=n
+            CONFIG_SILENT_CONSOLE_UPDATE_ON_EXIT=y # dont gimp systmemd-boot
+            CONFIG_DEBUG_UART=n
+            # CONFIG_SYS_CONSOLE_INFO_QUIET=y
+            # CONFIG_SYS_DEVICE_NULLDEV=y
+            # CONFIG_SILENT_CONSOLE_UPDATE_ON_RELOC=y
+            # CONFIG_SYS_CONSOLE_INFO_QUIET=y
+            # CONFIG_SPL_SILENT_CONSOLE=y
+            # CONFIG_TPL_SILENT_CONSOLE=y
           '';
       });
     })
@@ -283,13 +287,13 @@
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd /run/current-system/sw/bin/nice -20 ${config.programs.niri.package}/bin/niri-session";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd /run/current-system/sw/bin/nice -20 ${config.programs.niri.package}/bin/niri-session -l";
         user = "nixos";
       };
 
       # First session auto starts niri
       initial_session = {
-        command = "${config.programs.niri.package}/bin/niri-session";
+        command = "${config.programs.niri.package}/bin/niri-session -l";
         user = "nixos";
       };
     };
@@ -323,14 +327,14 @@
     startAgent = true;
     enableAskPassword = false;
     pubkeyAcceptedKeyTypes = [
-      "ssh-mldsa44-ed25519@openssh.com"
+      "ssh-mldsa44-ed25519"
       "ssh-ed25519"
       "ssh-rsa"
     ];
   };
-  environment.variables = {
-    SSH_ASKPASS_REQUIRE = "prefer";
-  };
+  # environment.variables = {
+  #   SSH_ASKPASS_REQUIRE = "prefer";
+  # };
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;

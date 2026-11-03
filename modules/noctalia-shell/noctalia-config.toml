@@ -1,3 +1,6 @@
+[audio]
+enable_sounds = false
+
 [backdrop]
 enabled = true
 
@@ -27,7 +30,7 @@ start = [ "launcher", "clock", "group:g1", "active_window" ]
 
     [[bar.default.capsule_group]]
     enabled = true
-    fill = "surface_variant"
+    fill = "surface_container"
     id = "g1"
     members = [ "cpu", "ram" ]
     opacity = 1.0
@@ -74,18 +77,20 @@ widget_order = []
     [desktop_widgets.widget]
 
 [dock]
+auto_hide = true
 reserve_space = false
+show_dots = true
 
 [hot_corners]
-enabled = true
+enabled = false
 
 [idle]
-behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 
     [idle.behavior.lock]
     action = "lock"
     enabled = true
-    timeout = 130.0
+    timeout = 120.0
 
     [idle.behavior.lock-and-suspend]
     action = "lock_and_suspend"
@@ -95,7 +100,7 @@ behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
     [idle.behavior.screen-off]
     action = "screen_off"
     enabled = true
-    timeout = 120.0
+    timeout = 160.0
 
 [location]
 address = "Copenhagen"
@@ -103,7 +108,10 @@ auto_locate = true
 
 [lockscreen]
 allow_empty_password = true
+edge_smoothness = 0.0
 fingerprint = false
+transition = [ "stripes" ]
+transition_duration = 300
 
 [lockscreen_widgets]
 enabled = true
@@ -127,7 +135,7 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-00000000000000
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 32.0
         center_password_text = false
@@ -211,11 +219,13 @@ browser_open_near_click = true
 enabled = []
 
     [[plugins.source]]
+    enabled = false
     kind = "git"
     location = "https://github.com/noctalia-dev/official-plugins"
     name = "official"
 
     [[plugins.source]]
+    enabled = false
     kind = "git"
     location = "https://github.com/noctalia-dev/community-plugins"
     name = "community"
@@ -248,6 +258,9 @@ polkit_agent = true
     open_near_click_wallpaper = true
     polkit_placement = "attached"
     transparency_mode = "soft"
+
+    [shell.privacy]
+    mic_filter_regex = "^MacBook Air J313 Microphone$"
 
     [shell.screen_corners]
     enabled = true
@@ -306,29 +319,30 @@ source = "wallpaper"
 wallpaper_scheme = "soft"
 
     [theme.templates]
-    builtin_ids = [ "gtk3", "gtk4", "ghostty", "niri", "qt" ]
+    builtin_ids = [ "gtk3", "gtk4", "niri", "qt" ]
+    community_ids = [ "discord", "gimp" ]
     enable_community_templates = false
 
 [wallpaper]
-directory = "/home/nixos/.local/wallpapers"
-directory_dark = "/home/nixos/.local/wallpapers"
-directory_light = "/home/nixos/.local/wallpapers"
+directory = "$HOME/.local/wallpapers"
+directory_dark = "$HOME/.local/wallpapers"
+directory_light = "$HOME/.local/wallpapers"
 edge_smoothness = 0.0
 transition = [ "disc", "stripes" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/nixos/.local/wallpapers/abstract-lambda.png"
+    path = "$HOME/.local/wallpapers/abstract-lambda.png"
 
     [wallpaper.last]
-    path = "/home/nixos/.local/wallpapers/abstract-lambda.png"
+    path = "$HOME/.local/wallpapers/abstract-lambda.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/nixos/.local/wallpapers/abstract-lambda.png"
+    path = "$HOME/.local/wallpapers/abstract-lambda.png"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "/home/nixos/.local/wallpapers/abstract-lambda.png"
+    path = "$HOME/.local/wallpapers/abstract-lambda.png"
     theme_mode = "dark"
     wallpaper_scheme = "soft"
 
@@ -346,6 +360,9 @@ glyph = "stack-2-filled"
 
 [widget.network]
 show_label = false
+
+[widget.privacy]
+hide_inactive = true
 
 [widget.ram]
 show_label = false

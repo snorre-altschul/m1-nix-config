@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  inputs,
   ...
 }: {
   imports = [
@@ -24,6 +25,25 @@
       include optional=true "noctalia.kdl"
     '';
   xdg.configFile.niri-config.target = lib.mkForce "niri/nix-generated-config.kdl";
+
+  nixpkgs.overlays = [
+    inputs.niri-flake.overlays.niri
+    (_final: prev: let
+      package = "niri-unstable";
+    in {
+      ${package} = prev.${package}.overrideAttrs {
+        postFixup =
+          (prev.${package}.postFixup or "")
+          + ''
+            # Remove fuckass warning on boot
+            substituteInPlace $out/bin/niri-session --replace-fail \
+              'systemctl --user import-environment' 'systemctl --user import-environment PATH XDG_SESSION_ID'
+          '';
+      };
+    })
+  ];
+
+  programs.niri.package = pkgs.niri-unstable;
 
   programs.niri.settings = {
     # debug.render-drm-device = "/dev/dri/renderD128";
