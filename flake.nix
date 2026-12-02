@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-mesa.url = "github:NixOS/nixpkgs/c5ae371f1a6a7fd27823";
     impermanence.url = "github:nix-community/impermanence";
     authentik-agent = {
@@ -56,7 +56,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     enEULocale.url = "github:illdefined/en_EU";
-    nixos-core.url = "github:manic-systems/nixos-core/main?tag=v1.0.1";
   };
   outputs = inputs @ {
     nixpkgs,

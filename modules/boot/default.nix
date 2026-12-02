@@ -16,7 +16,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.loader.systemd-boot.configurationLimit = 10;
+  boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.grub.enable = false;
   boot.loader.grub.efiInstallAsRemovable = true;
   boot.loader.grub.timeoutStyle = "hidden";

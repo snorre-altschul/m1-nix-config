@@ -38,6 +38,7 @@
             ".local/share/fish"
             ".librewolf"
             ".mozilla"
+            ".radicle"
           ];
           files = [];
         };
@@ -48,6 +49,7 @@
     ./modules/nvim.nix
     ./modules/bluetooth.nix
     ./modules/git.nix
+    ./modules/radicle.nix
     ./modules/netbird.nix
     ./modules/agenix.nix
     ./modules/syncthing.nix
