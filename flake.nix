@@ -98,7 +98,7 @@
         inputs.stylix.nixosModules.stylix
 
         inputs.enEULocale.nixosModules.default
-        inputs.nixos-core.nixosModules.default
+        # inputs.nixos-core.nixosModules.default
 
         inputs.nix-x86-on-aarch64.nixosModules.default
         {programs.x86-on-arm.enable = true;}
