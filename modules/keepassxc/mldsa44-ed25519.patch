@@ -7,7 +7,7 @@ index 1ba7e903..ab553ba9 100644
          { "ssh-ed25519",                        {STR_PART} },
          { "sk-ecdsa-sha2-nistp256@openssh.com", {STR_PART, STR_PART, STR_PART} },
          { "sk-ssh-ed25519@openssh.com",         {STR_PART, STR_PART} },
-+        { "ssh-mldsa44-ed25519@openssh.com",    {STR_PART} },
++        { "ssh-mldsa44-ed25519",                {STR_PART} },
      };
      // clang-format on
  
@@ -15,7 +15,7 @@ index 1ba7e903..ab553ba9 100644
          { "ssh-ed25519",                        {STR_PART, STR_PART} },
          { "sk-ecdsa-sha2-nistp256@openssh.com", {STR_PART, STR_PART, STR_PART, UINT8_PART, STR_PART, STR_PART} },
          { "sk-ssh-ed25519@openssh.com",         {STR_PART, STR_PART, UINT8_PART, STR_PART, STR_PART} },
-+        { "ssh-mldsa44-ed25519@openssh.com",    {STR_PART, STR_PART} },
++        { "ssh-mldsa44-ed25519",                {STR_PART, STR_PART} },
      };
      // clang-format on
  
