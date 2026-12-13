@@ -58,7 +58,7 @@
     ./modules/libvirtd.nix
     ./modules/plymouth.nix
     ./modules/arduino.nix
-    ./modules/secure-dns.nix
+    # ./modules/secure-dns.nix
     # ./modules/steam.nix
     ./modules/factorio.nix
     # ./modules/podman.nix
@@ -252,7 +252,7 @@
   programs.fish = {
     enable = true;
     shellAbbrs = let
-      nrb = "run0 --background= nixos-rebuild switch --flake /etc/nixos";
+      nrb = "run0 --background= nixos-rebuild switch --flake /etc/nixos --max-jobs 1";
     in {
       inherit nrb;
       "nrbb" = "nice -n 13 ${nrb}";

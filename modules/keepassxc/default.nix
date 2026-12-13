@@ -2,14 +2,14 @@
   services.gnome-keyring.enable = lib.mkForce false;
   xdg.autostart.enable = true;
 
-  # Add support for ssh-mldsa44-ed25519@openssh.com
-  nixpkgs.overlays = [
-    (_final: prev: {
-      keepassxc = prev.keepassxc.overrideAttrs (_old: {
-        patches = [./mldsa44-ed25519.patch];
-      });
-    })
-  ];
+  # # Add support for ssh-mldsa44-ed25519
+  # nixpkgs.overlays = [
+  #   (_final: prev: {
+  #     keepassxc = prev.keepassxc.overrideAttrs (_old: {
+  #       patches = [./mldsa44-ed25519.patch];
+  #     });
+  #   })
+  # ];
 
   programs.keepassxc = {
     enable = true;

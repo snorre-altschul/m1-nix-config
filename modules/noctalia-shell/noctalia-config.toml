@@ -110,7 +110,7 @@ auto_locate = true
 allow_empty_password = true
 edge_smoothness = 0.0
 fingerprint = false
-lock_before_suspend = false
+lock_before_suspend = true
 transition = [ "stripes" ]
 transition_duration = 300
 

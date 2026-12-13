@@ -1,16 +1,11 @@
-{
-  pkgs,
-  config,
-  lib,
-  ...
-}: {
+_: {
   boot.supportedFilesystems = ["ntfs"];
 
   boot.m1n1CustomLogo = ./m1n1-bootloader-splash-128x128.png;
 
-  boot.kernelPackages = lib.mkForce ((pkgs.callPackage ../linux-asahi-fairydust.nix {}).override {
-    _kernelPatches = config.boot.kernelPatches;
-  });
+  # boot.kernelPackages = lib.mkForce ((pkgs.callPackage ../linux-asahi-fairydust.nix {}).override {
+  #   _kernelPatches = config.boot.kernelPatches;
+  # });
 
   # Use systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;

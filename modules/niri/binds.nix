@@ -175,17 +175,16 @@
     // (builtins.listToAttrs (
       builtins.concatLists (
         builtins.genList (
-          i:
-            with config.lib.niri.actions; [
-              (lib.attrsets.nameValuePair "Mod+${toString i}" {
-                hotkey-overlay.title = "Switch to workspace ${toString i}";
-                action = focus-workspace i;
-              })
-              (lib.attrsets.nameValuePair "Mod+Shift+${toString i}" {
-                hotkey-overlay.title = "Switch to workspace ${toString i}";
-                action.move-column-to-workspace = i;
-              })
-            ]
+          i: [
+            (lib.attrsets.nameValuePair "Mod+${toString i}" {
+              hotkey-overlay.title = "Switch to workspace ${toString i}";
+              action.focus-workspace = i;
+            })
+            (lib.attrsets.nameValuePair "Mod+Shift+${toString i}" {
+              hotkey-overlay.title = "Switch to workspace ${toString i}";
+              action.move-column-to-workspace = i;
+            })
+          ]
         )
         10
       )
